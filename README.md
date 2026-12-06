@@ -18,6 +18,10 @@ Everything worked for me, but it is surely **not perfect**. I don't know yet wha
 **quests, the story or anything later in the game**. So keep your backup, and if something
 breaks, please open an issue (with the log, never with your save files).
 
+At first I made this just for myself, to move my own progress to PC. I'm sharing it in case it
+helps someone else. **Feel free to continue the project, fork it or improve it**: I don't mind
+at all, just credit me (keep the licence file, which carries my name) and link back here.
+
 A small, open-source Windows tool that moves your **AmericasGame** progress from PS5 to PC:
 it turns **decrypted** PS5 saves into PC saves the game accepts.
 
@@ -59,6 +63,10 @@ it turns **decrypted** PS5 saves into PC saves the game accepts.
 | `LICENSE` | The MIT open-source licence. |
 
 The ready-to-use `AmericasGame-PS5toPC.exe` is in the [Releases](../../releases/latest), not in the code.
+It was built by GitHub Actions from `AmericasGame-PS5toPC.py`, with the built-in tests run before
+and after the build. SHA-256 of the v0.9.0-beta `.exe`:
+`73F40CE46A6189337E25DC6416C390E389902F8AD86DC6294D72890749314D83`
+(check it with `certutil -hashfile AmericasGame-PS5toPC.exe SHA256`).
 
 > **Made for AmericasGame only.** Other games may use a different format. In that case the
 > tool will refuse the files (it never writes anything it cannot verify).
