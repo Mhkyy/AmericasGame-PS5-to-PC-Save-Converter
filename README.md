@@ -99,8 +99,9 @@ in green or red, whether it is the right one.
 
 ### Folder 2: the game's save folder on your PC
 
-The PC saves are kept by the runner you play with. `<TITLE_ID>` is different on every
-computer (8 letters/digits), so just open the `data` folder and go into the only folder there.
+The PC saves are kept by the runner you play with. `<TITLE_ID>` is the game's ID
+(8 letters/digits). It is the **same for everyone** who has the game, and it is the only
+folder inside `data` (it is not written here on purpose: open `data` and you will see it).
 
 | Runner | PC save folder |
 | --- | --- |
@@ -115,11 +116,25 @@ File Explorer address bar to open it.
 2. In the window, click **Find it for me**. It looks in the three runner folders above first,
    then in your other user folders (`%APPDATA%`, `Saved Games`, `Documents`...).
 3. If it finds nothing, click **Browse...**, open the `saves` folder above and go down
-   until you see folders named like this (16 letters/digits after the `~`):
+   until you see folders named like this (16 letters/digits after the `~`).
+
+**The exact folder where the saves go** is always built the same way, for everyone:
+
+```
+%LOCALAPPDATA%\<runner>\data\<TITLE_ID>\saves\<16-digit folder>\00000000-0000-0000-0000-0000<TITLE_ID>
+```
+
+- `<16-digit folder>`: normally the only folder inside `saves` (16 digits).
+- The last folder is `00000000-0000-0000-0000-0000` followed by **the same 8 letters/digits as
+  `<TITLE_ID>`**, in lower case. That is the folder that contains the `Name~...` save folders.
+- The beginning (`C:\Users\<your Windows name>\...`) and the runner change from one person
+  to another. You don't need to type any of it: **Find it for me** goes there by itself.
+
+What it looks like inside:
 
 ```
   ...\saves\                                    <- choosing "saves" also works
-  └── <platform folder>\
+  └── <16-digit folder>\
       └── 00000000-0000-0000-0000-0000XXXXXXXX\  <- the exact folder
           ├── <SaveName>~0123456789abcdef\
           │   └── v1\
@@ -200,7 +215,7 @@ one way to go.
 
 ```
 %LOCALAPPDATA%\<runner>\data\<TITLE_ID>\saves\
-└── <platform folder>\
+└── <16-digit folder>\
     └── 00000000-0000-0000-0000-0000XXXXXXXX\    <- select this folder (or just "saves")
         ├── <SaveName>~0123456789abcdef\
         │   └── v1\
